@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, toast %}
+{% block title %}Admin · Hifazat{% endblock %}
+{% block toasts %}
+  {% if alerts %}{{ toast('warn', 'Suspicious activity detected', alerts|length ~ ' actor(s) crossed the alert thresholds in the last 24 hours.', true) }}{% endif %}
+{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Administration</h1>
+    <p class="muted">Administrators manage accounts and investigate the audit trail. By design they have
+      <strong>no access to document contents</strong> (least privilege / separation of duties).</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><span class="stat-icon">{{ icon('users', 20) }}</span><div><b>{{ users|length }}</b><span>Total users</span></div></div>
+  <div class="stat"><span class="stat-icon green">{{ icon('check-circle', 20) }}</span><div><b>{{ users|selectattr('is_active')|list|length }}</b><span>Active accounts</span></div></div>
+  <div class="stat"><span class="stat-icon amber">{{ icon('folder', 20) }}</span><div><b>{{ doc_counts.values()|sum }}</b><span>Documents stored</span></div></div>
+  <div class="stat"><span class="stat-icon {{ 'red' if alerts else 'green' }}">{{ icon('alert' if alerts else 'shield-check', 20) }}</span><div><b>{{ alerts|length }}</b><span>Flagged actors (24 h)</span></div></div>
+</section>
+
+<section class="card {{ 'bad' if alerts else '' }}">
+  <h2>{{ icon('alert', 18) }} Suspicious activity (last 24 h)</h2>
+  {% if alerts %}
+  <table>
+    <thead><tr><th>Actor</th><th>Denied</th><th>Failures</th><th>Alerts</th><th></th></tr></thead>
+    <tbody>{% for a in alerts %}
+      <tr><td><strong>{{ a.actor }}</strong></td><td>{{ a.DENIED }}</td><td>{{ a.FAILURE }}</td><td>{{ a.ALERT }}</td>
+          <td><a href="/admin/audit?actor={{ a.actor|urlencode }}">Investigate &rarr;</a></td></tr>
+    {% endfor %}</tbody>
+  </table>
+  {% else %}<p class="muted">No actor crossed the alert thresholds.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>{{ icon('users', 18) }} Users</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th><th>Docs owned</th><th>Created</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td><td><span class="avatar sm">{{ u.username[0]|upper }}</span> {{ u.username }}</td><td><span class="tag {{ 'brand' if u.role == 'admin' else '' }}">{{ u.role }}</span></td>
+        <td>{% if not u.is_active %}<span class="tag bad">disabled</span>{% elif u.locked_until and u.locked_until > now %}<span class="tag bad">locked</span>{% else %}<span class="tag good">active</span>{% endif %}</td>
+        <td>{{ doc_counts.get(u.id, 0) }}</td><td>{{ u.created_at|dt }}</td>
+        <td class="actions">
+          {% for op, label in [("disable" if u.is_active else "enable", "Disable" if u.is_active else "Enable"), ("unlock", "Unlock"), ("sessions", "Revoke sessions")] %}
+          {% if not (u.id == user.id and op == "disable") %}
+          <form method="post" action="/admin/users/{{ u.id }}/{{ op }}" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="small secondary">{{ label }}</button></form>
+          {% endif %}
+          {% endfor %}
+          <a class="small" href="/admin/audit?actor={{ u.username|urlencode }}">Activity</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

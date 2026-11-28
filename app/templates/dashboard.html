@@ -5,7 +5,7 @@
 <section class="page-head">
   <div>
     <h1>My documents</h1>
-    <p class="muted"></p>
+    <p class="muted">Everything here is encrypted before it touches the disk.</p>
   </div>
 </section>
 
@@ -17,8 +17,8 @@
 </section>
 
 <section class="card">
-  <h2> Upload a document</h2>
-  <form method="post" action="/documents" enctype="multipart/form-data" class="upload-form" data-busy="Encrypting…">
+  <h2>{{ icon('upload', 18) }} Upload a document</h2>
+  <form method="post" action="/documents" enctype="multipart/form-data" class="upload-form" data-busy="Encrypting and storing your document…">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <label class="dropzone">
       <input type="file" name="file" required>
@@ -33,7 +33,7 @@
 </section>
 
 <section class="card">
-  <h2> My documents</h2>
+  <h2>{{ icon('folder', 18) }} My documents</h2>
   {% if owned %}
   <table class="doc-table">
     <thead><tr><th>Title</th><th>File</th><th>Version</th><th>Updated</th></tr></thead>
@@ -51,7 +51,7 @@
 </section>
 
 <section class="card">
-  <h2> Shared with me</h2>
+  <h2>{{ icon('share', 18) }} Shared with me</h2>
   {% if shared %}
   <table class="doc-table">
     <thead><tr><th>Title</th><th>Owner</th><th>My role</th><th>Access expires</th></tr></thead>

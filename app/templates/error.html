@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon %}
+{% block title %}Error {{ status }} · Hifazat{% endblock %}
+{% block content %}
+<section class="card narrow error-card">
+  <span class="error-icon">{{ icon('alert', 30) }}</span>
+  <p class="error-code">{{ status }}</p>
+  <h1>{{ message }}</h1>
+  <p><a class="button" href="/">{{ icon('home', 16) }} Back to Hifazat</a></p>
+</section>
+{% endblock %}

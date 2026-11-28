@@ -3,10 +3,10 @@
 {% block title %}{{ doc.title }} · Hifazat{% endblock %}
 {% block toasts %}
   {% if reports %}
-    {% if intact %}{{ toast('ok', 'Integrity verified.') }}
-    {% else %}{{ toast('err', 'Tampering detected.', true) }}{% endif %}
+    {% if intact %}{{ toast('ok', 'Integrity verified', 'All checks passed. This document has not been tampered with.') }}
+    {% else %}{{ toast('err', 'Tampering detected!', 'One or more integrity checks failed. The event has been written to the audit log.', true) }}{% endif %}
   {% endif %}
-  {% if new_link %}{{ toast('ok', 'Link created. Copy it now.') }}{% endif %}
+  {% if new_link %}{{ toast('ok', 'Share link created', 'Copy it now. It is shown only once.') }}{% endif %}
 {% endblock %}
 {% block content %}
 {# Buttons are shown per role for convenience only. Every action is re-checked on the server. #}
@@ -65,7 +65,7 @@
     </tbody>
   </table>
   {% if role in ("owner", "editor") %}
-  <form method="post" action="/documents/{{ doc.id }}/versions" enctype="multipart/form-data" class="row version-form" data-busy="Encrypting…">
+  <form method="post" action="/documents/{{ doc.id }}/versions" enctype="multipart/form-data" class="row version-form" data-busy="Encrypting the new version…">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <label class="dropzone compact">
       <input type="file" name="file" required>

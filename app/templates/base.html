@@ -1,0 +1,51 @@
+{% from "_ui.html" import icon, toast %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <meta name="theme-color" content="#4f46e5">
+  <title>{% block title %}Hifazat{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="{% block body_class %}app{% endblock %}" data-user="{{ user.username if user else '' }}">
+{% block body %}
+{% set path = request.url.path if request else '' %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><span class="logo-mark">{{ icon('shield-check', 20) }}</span><span class="brand-name">Hifazat</span></a>
+    {% if user %}
+    <nav>
+      <a href="/dashboard" class="{{ 'active' if path.startswith('/dashboard') or path.startswith('/documents') else '' }}">{{ icon('folder', 16) }} My documents</a>
+      {% if user.role == "admin" %}
+      <a href="/admin" class="{{ 'active' if path == '/admin' else '' }}">{{ icon('users', 16) }} Admin</a>
+      <a href="/admin/audit" class="{{ 'active' if path.startswith('/admin/audit') else '' }}">{{ icon('clipboard', 16) }} Audit log</a>
+      {% endif %}
+      <a href="/account" class="user-chip {{ 'active' if path.startswith('/account') else '' }}">
+        <span class="avatar">{{ user.username[0]|upper }}</span>{{ user.username }}{% if user.role == "admin" %} <span class="tag brand">admin</span>{% endif %}
+      </a>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="signout" title="Sign out">{{ icon('log-out', 16) }}<span>Sign out</span></button>
+      </form>
+    </nav>
+    {% endif %}
+  </div>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>Hifazat &middot; Secure Document Vault &middot; AES-256-GCM &middot; Argon2id &middot; tamper-evident audit trail</footer>
+{% endblock %}
+
+{# Notifications: every activity message (success, error, integrity result, alerts) appears top-right. #}
+<div class="toast-stack" id="toast-stack" aria-live="polite">
+  {% if notice %}{{ toast('ok', 'Success', notice) }}{% endif %}
+  {% if error %}{{ toast('err', 'Something went wrong', error, true) }}{% endif %}
+  {% block toasts %}{% endblock %}
+</div>
+</body>
+</html>

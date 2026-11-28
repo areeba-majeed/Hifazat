@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon %}
+{% block title %}Account · Hifazat{% endblock %}
+{% block content %}
+<section class="card profile">
+  <span class="avatar xl">{{ user.username[0]|upper }}</span>
+  <div>
+    <h1>{{ user.username }}</h1>
+    <p class="muted">{{ "Administrator" if user.role == "admin" else "Standard user" }}</p>
+  </div>
+</section>
+
+<div class="grid-2">
+<section class="card">
+  <h2>{{ icon('key', 18) }} Change password</h2>
+  <form method="post" action="/account/password">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Current password <input type="password" name="current" required autocomplete="current-password"></label>
+    <label>New password (min 12) <input type="password" name="password" required minlength="12" autocomplete="new-password" data-meter></label>
+    <label>Confirm new password <input type="password" name="confirm" required minlength="12" autocomplete="new-password"></label>
+    <button>Change password</button>
+  </form>
+  <p class="muted small hint">Changing your password signs out all your other sessions.</p>
+</section>
+
+<section class="card">
+  <h2>{{ icon('activity', 18) }} Active sessions</h2>
+  {% if sessions %}
+  <table>
+    <thead><tr><th>Started</th><th>Last active</th><th>IP</th></tr></thead>
+    <tbody>{% for s in sessions %}<tr><td>{{ s.created_at|dt }}</td><td>{{ s.last_seen|dt }}</td><td>{{ s.ip }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="muted">No sessions to show.</p>{% endif %}
+</section>
+</div>
+{% endblock %}
