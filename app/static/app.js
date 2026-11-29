@@ -81,7 +81,7 @@
     var wrap = input.parentNode;                       // .pw-wrap
     var meter = document.createElement("span"); meter.className = "pw-meter";
     var fill = document.createElement("i"); meter.appendChild(fill);
-    var hint = document.createElement("span"); hint.className = "pw-hint"; hint.textContent = "Use 12+ characters";
+    var hint = document.createElement("span"); hint.className = "pw-hint"; hint.textContent = "Use 8+ characters";
     wrap.parentNode.insertBefore(meter, wrap.nextSibling);
     meter.parentNode.insertBefore(hint, meter.nextSibling);
     input.addEventListener("input", function () {
@@ -91,8 +91,8 @@
       if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
       if (/\d/.test(v)) score++;
       if (/[^A-Za-z0-9]/.test(v)) score++;
-      if (v.length < 12) score = Math.min(score, 1);
-      var levels = [["0%", "#e6e8f2", "Use 12+ characters"], ["20%", "#e11d48", "Too short / weak"], ["40%", "#f97316", "Weak"],
+      if (v.length < 8) score = Math.min(score, 1);
+      var levels = [["0%", "#e6e8f2", "Use 8+ characters"], ["20%", "#e11d48", "Too short / weak"], ["40%", "#f97316", "Weak"],
                     ["60%", "#d97706", "Okay"], ["80%", "#65a30d", "Strong"], ["100%", "#059669", "Excellent"]];
       var l = levels[v ? Math.max(1, score) : 0];
       fill.style.width = l[0]; fill.style.background = l[1]; hint.textContent = l[2];

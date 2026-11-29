@@ -24,7 +24,7 @@ class Settings:
     max_upload_bytes: int = 10 * 1024 * 1024
     max_failed_logins: int = 5
     lockout_minutes: int = 15
-    min_password_length: int = 12
+    min_password_length: int = 8
     share_link_max_hours: int = 72
 
     @property

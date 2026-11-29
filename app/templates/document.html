@@ -104,7 +104,7 @@
   </form>
 </section>
 
-<section class="card">
+<section class="card" id="links">
   <h2>{{ icon('link', 18) }} Temporary download links</h2>
   {% if new_link %}
   <div class="msg ok newlink">
@@ -128,7 +128,7 @@
     </tbody>
   </table>
   {% endif %}
-  <form method="post" action="/documents/{{ doc.id }}/links" class="row">
+  <form method="post" action="/documents/{{ doc.id }}/links#links" class="row">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <label class="inline-label">Valid for <input type="number" name="hours" value="24" min="1" max="72" class="num"> hours</label>
     <label class="inline-label">Max downloads <input type="number" name="max_uses" value="3" min="1" max="20" class="num"></label>

@@ -229,7 +229,7 @@ def revoke_link(doc_id: str, link_id: int, ctx: Ctx = Depends(csrf_ctx)):
     link.revoked_at = utcnow()
     ctx.db.commit()
     ctx.audit("SHARE_LINK_REVOKE", target=doc.id, link_id=link.id)
-    return RedirectResponse(f"/documents/{doc.id}?msg=link_revoked", 303)
+    return RedirectResponse(f"/documents/{doc.id}?msg=link_revoked#links", 303)
 
 
 @router.get("/s/{token}")
