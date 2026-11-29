@@ -189,7 +189,7 @@ body.auth .toast-stack { top: 20px; }
 .toast-body p { margin: 2px 0 0; color: #475569; font-size: 14px; line-height: 1.45; word-break: break-word; }
 .toast-close { position: absolute; top: 10px; right: 10px; padding: 6px; background: none; color: #94a3b8; border-radius: 8px; box-shadow: none; }
 .toast-close:hover { background: #f1f5f9; color: var(--ink); filter: none; transform: none; }
-.toast-bar { position: absolute; left: 6px; right: 0; bottom: 0; height: 4px; background: var(--c); opacity: .85; transform-origin: left; animation: toast-bar 4s linear forwards; }
+.toast-bar { position: absolute; left: 6px; right: 0; bottom: 0; height: 4px; background: var(--c); opacity: 0; /* invisible: the bar only times the auto-dismiss */ transform-origin: left; animation: toast-bar 4s linear forwards; }
 .toast:hover .toast-bar { animation-play-state: paused; }
 .toast.sticky.err, .toast.sticky.warn { animation: toast-in .5s cubic-bezier(.2,.9,.25,1.15) both, toast-pulse 2.4s ease-out .6s 2; }
 .toast.leaving { animation: toast-out .28s ease forwards; }
