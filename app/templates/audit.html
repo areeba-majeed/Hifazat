@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon, toast %}
+{% block title %}Audit log · Hifazat{% endblock %}
+{% block toasts %}
+  {% if result %}
+    {% if result.ok %}{{ toast('ok', 'Audit log intact', result.checked ~ ' records verified. No tampering found.') }}
+    {% else %}{{ toast('err', 'Audit log tampering detected!', (result.problems|length) ~ ' problem(s) found while verifying the hash chain.', true) }}{% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Audit log</h1>
+    <p class="muted">An append-only, HMAC hash-chained record of everything that happens in the system.</p>
+  </div>
+  <a class="button secondary" href="/admin/audit?verify=1">{{ icon('shield-check', 16) }} Verify log integrity</a>
+</section>
+
+<section class="card">
+  <form method="get" action="/admin/audit" class="row">
+    <input name="actor" placeholder="Actor username" value="{{ f.actor }}">
+    <select name="action"><option value="">Any action</option>
+      {% for a in actions %}<option {{ "selected" if a == f.action }}>{{ a }}</option>{% endfor %}</select>
+    <select name="outcome"><option value="">Any outcome</option>
+      {% for o in ["SUCCESS", "DENIED", "FAILURE", "ALERT"] %}<option {{ "selected" if o == f.outcome }}>{{ o }}</option>{% endfor %}</select>
+    <input name="target" placeholder="Target (doc id / user:N)" value="{{ f.target }}">
+    <button>{{ icon('search', 16) }} Filter</button>
+  </form>
+</section>
+
+{% if result %}
+<section class="card {{ 'good' if result.ok else 'bad' }}">
+  <h2>{{ icon('shield-check' if result.ok else 'alert', 18) }} Audit chain: {{ "INTACT" if result.ok else "TAMPERING DETECTED" }}</h2>
+  <p>{{ result.checked }} records checked (HMAC-SHA256 hash chain + external anchor).</p>
+  {% if result.problems %}<ul>{% for p in result.problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endif %}
+
+<section class="card">
+  <table class="audit">
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Outcome</th><th>Target</th><th>IP</th><th>Details</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="o-{{ r.outcome|lower }}">
+        <td>{{ r.id }}</td><td>{{ r.ts[:19]|replace("T", " ") }}</td><td>{{ r.actor_name }}</td><td>{{ r.action }}</td>
+        <td><span class="tag o-{{ r.outcome|lower }}">{{ r.outcome }}</span></td>
+        <td><code>{{ r.target }}</code></td><td>{{ r.ip }}</td>
+        <td class="small">{% for k, v in r.details_obj.items() %}{{ k }}={{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% else %}<tr><td colspan="8" class="muted">No matching records.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small">Showing the newest 300 matching records. Passwords, keys, tokens and document contents are never logged.</p>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔐 SecureDocs
+# 🔐 Hifazat
 
 ### Secure Document Management System
 
@@ -61,20 +61,6 @@ python -m uvicorn app.main:app --port 8000
 
 Open **http://localhost:8000**. On first start, the app creates `data/` (database and blobs) and `keys/` (secrets).
 
-### 👥 Demo Accounts
-
-Created by `seed_demo`. These are **TEST values, not real secrets**.
-
-| User | Password | Notes |
-|---|---|---|
-| 👑 `admin` | `Copper-Tide-Demo-2026` | Administrator (users + audit log, **no** document access) |
-| 👩 `alice` | `Orchid-Lamp-Demo-2026` | Owns "Q4 Budget" (bob = viewer, carol = editor) and "Salary review notes" |
-| 👨 `bob` | `Granite-Kite-Demo-2026` | Owns "Project plan" (alice = viewer) |
-| 👩‍💼 `carol` | `Velvet-Moss-Demo-2026` | Editor on "Q4 Budget" |
-| 🕵️ `mallory` | `Silent-Fox-Demo-2026` | Has no access to anything, use for attack demos |
-
-- To create a real administrator: `python -m scripts.create_admin`
-- To reset everything: stop the server and delete the `data/` and `keys/` folders.
 
 ### 🧪 Run the Tests
 
@@ -190,8 +176,8 @@ A forbidden document and a non-existent one return the **identical 404**, so err
 
 | | |
 |---|---|
-| ✅ **Logged** | Logins (success, failure, lockout), uploads, downloads, verifications, grants, revocations, link creation and use, deletions, admin actions, every denied request, and integrity failures. |
-| 🚫 **Never logged** | Passwords, keys, tokens or document contents. |
+| **Logged** | Logins (success, failure, lockout), uploads, downloads, verifications, grants, revocations, link creation and use, deletions, admin actions, every denied request, and integrity failures. |
+| **Never logged** | Passwords, keys, tokens or document contents. |
 
 - **Hash chain:** every record includes the previous record's hash, and the HMAC-SHA256 key is kept separately in `keys/audit.key`. An anchor file outside the database lets the check detect deleted records at the end of the log.
 - **SQLite triggers** block `UPDATE` and `DELETE` on `audit_log`. This is defence in depth; the HMAC chain is the real detection control.
@@ -233,16 +219,16 @@ tests/             pytest suite (Part 3 evidence)
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 | Limitation | Details |
 |---|---|
-| 🖥️ **Server-side encryption** | If the server itself is fully compromised (master key plus memory), documents are exposed. E2EE would fix this, but at the cost of harder sharing and key recovery. |
-| 👀 **Exposed metadata** | Titles and filenames are stored in plaintext in the database. |
-| 🗝️ **Key storage** | Keys sit on the same host as files. Production should use a KMS or HSM and separate machines. |
-| 🧵 **Single process** | The audit-chain lock assumes a single server process (run uvicorn with one worker). |
-| 📥 **Downloaded copies** | Revocation cannot recall copies already downloaded. Watermarking or DRM would be needed for that. |
-| 🔓 **No HTTPS in dev** | Deploy behind TLS and set `SDMS_SECURE_COOKIES=1`. |
+| **Server-side encryption** | If the server itself is fully compromised (master key plus memory), documents are exposed. E2EE would fix this, but at the cost of harder sharing and key recovery. |
+| **Exposed metadata** | Titles and filenames are stored in plaintext in the database. |
+| **Key storage** | Keys sit on the same host as files. Production should use a KMS or HSM and separate machines. |
+| **Single process** | The audit-chain lock assumes a single server process (run uvicorn with one worker). |
+| **Downloaded copies** | Revocation cannot recall copies already downloaded. Watermarking or DRM would be needed for that. |
+| **No HTTPS in dev** | Deploy behind TLS and set `SDMS_SECURE_COOKIES=1`. |
 
 ---
 
@@ -255,7 +241,5 @@ All cryptographic primitives come from these libraries. **None are implemented b
 ---
 
 <div align="center">
-
-Made for **CS3002 Information Security** 🛡️
-
+ **CS3002 Information Security** 
 </div>

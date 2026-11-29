@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_ui.html" import icon %}
+{% block title %}Sign in · Hifazat{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <aside class="auth-hero">
+    <a class="brand light" href="/"><span class="logo-mark">{{ icon('shield-check', 22) }}</span><span class="brand-name">Hifazat</span></a>
+    <div class="hero-copy">
+      <h2>Your confidential documents, <span>locked down.</span></h2>
+      <p>Encrypted at rest, access-controlled per document, and every action leaves a tamper-evident trail.</p>
+      <ul class="hero-points">
+        <li>{{ icon('lock', 18) }}<div><strong>AES-256-GCM envelope encryption</strong><span>Each version gets its own key</span></div></li>
+        <li>{{ icon('users', 18) }}<div><strong>Owner · Editor · Viewer roles</strong><span>Default-deny on every request</span></div></li>
+        <li>{{ icon('activity', 18) }}<div><strong>HMAC-chained audit log</strong><span>Any tampering is detected</span></div></li>
+      </ul>
+    </div>
+    <p class="hero-foot">CS3002 &middot; Information Security project</p>
+  </aside>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p class="muted lead">Sign in to open your secure vault.</p>
+      <form method="post" action="/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <label>Username <input name="username" value="{{ username or '' }}" required autocomplete="username" maxlength="64" autofocus placeholder="e.g. alice"></label>
+        <label>Password <input type="password" name="password" required autocomplete="current-password" placeholder="Your password"></label>
+        <button class="block">Sign in</button>
+      </form>
+      <p class="muted center">New here? <a href="/register">Create an account</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
