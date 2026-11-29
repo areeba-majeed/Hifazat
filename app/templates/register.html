@@ -10,7 +10,7 @@
       <h2>Create your <span>secure vault.</span></h2>
       <p>Passwords are hashed with Argon2id, sessions are revoked on the server, and accounts lock after repeated failed attempts.</p>
       <ul class="hero-points">
-        <li>{{ icon('key', 18) }}<div><strong>Strong password policy</strong><span>At least 12 characters</span></div></li>
+        <li>{{ icon('key', 18) }}<div><strong>Strong password policy</strong><span>At least 8 characters</span></div></li>
         <li>{{ icon('share', 18) }}<div><strong>Controlled sharing</strong><span>Expiring grants and one-time links</span></div></li>
         <li>{{ icon('shield-check', 18) }}<div><strong>Integrity verification</strong><span>SHA-256 + Ed25519 signatures</span></div></li>
       </ul>
@@ -24,8 +24,8 @@
       <form method="post" action="/register">
         <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <label>Username <input name="username" value="{{ username or '' }}" required pattern="[A-Za-z0-9_.\-]{3,32}" maxlength="32" autocomplete="username" placeholder="3-32 letters, digits, _ . -"></label>
-        <label>Password <input type="password" name="password" required minlength="12" autocomplete="new-password" data-meter placeholder="At least 12 characters"></label>
-        <label>Confirm password <input type="password" name="confirm" required minlength="12" autocomplete="new-password" placeholder="Repeat the password"></label>
+        <label>Password <input type="password" name="password" required minlength="8" autocomplete="new-password" data-meter placeholder="At least 8 characters"></label>
+        <label>Confirm password <input type="password" name="confirm" required minlength="8" autocomplete="new-password" placeholder="Repeat the password"></label>
         <button class="block">Create account</button>
       </form>
       <p class="muted center">Already registered? <a href="/login">Sign in</a></p>
